@@ -12,10 +12,12 @@ const bot = new TelegramBot(process.env.BOT_TOKEN, {
   }
 });
 
+// Hide polling timeout messages
+bot.on("polling_error", () => {});
+
 console.log("Telegram bot started...");
 
 bot.on("message", async (msg) => {
-
   const chatId = msg.chat.id;
 
   try {
@@ -26,17 +28,19 @@ bot.on("message", async (msg) => {
       }
     );
 
-    console.log(response.data);
-
     const answer =
       response.data.text ||
       response.data.answer ||
       "No response";
 
-    bot.sendMessage(chatId, answer);
+    await bot.sendMessage(chatId, answer);
 
   } catch (error) {
-    console.error(error.response?.data || error.message);
-    bot.sendMessage(chatId, "Error connecting to Flowise");
+    console.error("Flowise Error:", error.response?.data || error.message);
+
+    await bot.sendMessage(
+      chatId,
+      "Sorry, I'm having trouble connecting to my AI service right now."
+    );
   }
 });
