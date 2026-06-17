@@ -3,13 +3,18 @@ const axios = require("axios");
 require("dotenv").config();
 
 const bot = new TelegramBot(process.env.BOT_TOKEN, {
-  polling: true,
+  polling: {
+    interval: 300,
+    autoStart: true,
+    params: {
+      timeout: 10
+    }
+  }
 });
 
 console.log("Telegram bot started...");
 
 bot.on("message", async (msg) => {
-
 
   const chatId = msg.chat.id;
 
